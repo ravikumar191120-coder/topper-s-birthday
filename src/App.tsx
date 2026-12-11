@@ -32,27 +32,33 @@ const MUSIC_VOLUME = 0.35; // Strictly 35% default volume
 const PHOTOS: PhotoMemory[] = [
   {
     id: 1,
-    label: 'Add Photo 1',
+    label: 'Photo 1',
     caption: 'The Topper Era',
-    imageUrl: '',
+    imageUrl: 'https://files.catbox.moe/ral7y5.jpeg',
   },
   {
     id: 2,
-    label: 'Add Photo 2',
+    label: 'Photo 2',
     caption: 'Kindest Soul 🤍',
-    imageUrl: '',
+    imageUrl: 'https://files.catbox.moe/etqclq.jpeg',
   },
   {
     id: 3,
-    label: 'Add Photo 3',
+    label: 'Photo 3',
     caption: 'Future Dr. Purnima 🩺',
-    imageUrl: '',
+    imageUrl: 'https://files.catbox.moe/rc8ckz.jpeg',
   },
   {
     id: 4,
-    label: 'Add Photo 4',
+    label: 'Photo 4',
     caption: '18 & Unstoppable',
-    imageUrl: '',
+    imageUrl: 'https://files.catbox.moe/d9soy9.jpeg',
+  },
+  {
+    id: 5,
+    label: 'Photo 5',
+    caption: 'Full Moon Magic 🌕✨',
+    imageUrl: 'https://files.catbox.moe/sh9vqc.jpeg',
   },
 ];
 
