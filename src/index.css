@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #fff0f5;
+    color: #351431;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #fff0f5;
+    color: #351431;
+    min-height: 100dvh;
+  }
+}
+
+/* GPU-accelerated ambient motion keyframes (transform & opacity only) */
+@keyframes moonBreathe {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.08) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes surprisePulse {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.09) translate3d(0, 0, 0);
+    opacity: 0.95;
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1.5deg) translate3d(0, 0, 0);
+    opacity: 0.96;
+  }
+  33% {
+    transform: scaleY(1.09) scaleX(0.94) rotate(2deg) translate3d(0, -1px, 0);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.94) scaleX(1.04) rotate(-2deg) translate3d(0, 0.5px, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(6px, -18px, 0) scale(1.15);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-4px, -38px, 0) scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes popFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -34px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes tulipSway {
+  0%, 100% {
+    transform: rotate(-3.5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(3.8deg) translate3d(0, 0, 0);
+  }
+}
+
+.animate-moon-breathe {
+  animation: moonBreathe 6.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-surprise-pulse {
+  animation: surprisePulse 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flameFlicker 1.15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.animate-pop-float {
+  animation: popFloat 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-tulip-sway {
+  transform-origin: center bottom;
+  animation: tulipSway 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes sheenSweep {
+  0%, 72% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lunarRipple {
+  0% {
+    transform: scale(0.94) translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.22) translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22) translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.07);
+    opacity: 0.9;
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: sheenSweep 4.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-lunar-ripple {
+  animation: lunarRipple 4.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aurora-drift {
+  animation: auroraDrift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom center;
+  animation: eqBar 0.85s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 3D Flip Card GPU helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Frosted White Glassmorphism with Soft Pink & Rose-Gold Glowing Border */
+.pastel-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 245, 250, 0.64) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 18px 42px -16px rgba(138, 63, 108, 0.16),
+    0 0 0 1px rgba(236, 179, 200, 0.42),
+    0 0 28px -8px rgba(242, 176, 198, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.pastel-glass-gold {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 252, 245, 0.86) 0%,
+    rgba(253, 236, 242, 0.78) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(232, 187, 152, 0.65);
+  box-shadow:
+    0 20px 44px -16px rgba(164, 96, 118, 0.2),
+    0 0 32px -8px rgba(238, 192, 146, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Hide scrollbars cleanly for swipeable mobile gallery rail */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-moon-breathe,
+  .animate-gentle-float,
+  .animate-surprise-pulse,
+  .animate-flame {
+    animation: none;
+  }
+}
